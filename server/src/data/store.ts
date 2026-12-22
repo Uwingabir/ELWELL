@@ -1,14 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { AuditLog, FoodItem, MealPlan, UserProfile } from '../types.js';
 import { INITIAL_RWANDAN_FOODS } from './foods.js';
 import { generateMealPlan } from '../engine/nutrition.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DB_FILE = process.env.VERCEL
   ? path.join('/tmp', 'elwell-db.json')
-  : path.resolve(__dirname, '../../data/elwell-db.json');
+  : path.resolve(process.cwd(), 'data', 'elwell-db.json');
 
 export interface DatabaseState {
   profiles: UserProfile[];
@@ -23,7 +21,7 @@ export interface DatabaseState {
 }
 
 function createSeedDatabase(): DatabaseState {
-  const foods = structuredClone(INITIAL_RWANDAN_FOODS);
+  const foods: FoodItem[] = JSON.parse(JSON.stringify(INITIAL_RWANDAN_FOODS));
   const profiles: UserProfile[] = [
     {
       id: 'usr_aline', version: 3, fullName: 'Aline Uwimana',
