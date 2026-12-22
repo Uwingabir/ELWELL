@@ -2,7 +2,6 @@
   "name": "elwell-app",
   "version": "2.0.0",
   "private": true,
-  "type": "module",
   "description": "Elwell Hub x Domari — AI-Powered Personalized Nutrition & Lifestyle Management Platform (React + Node.js + PostgreSQL)",
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install",

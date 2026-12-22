@@ -1,4 +1,4 @@
-import type { FoodItem } from '../types.js';
+import type { FoodItem } from '../types';
 
 export const FOOD_DB_VERSION = 'RW-FCT-2026.2';
 export const FOOD_DB_LAST_REVIEWED = '2026-11-15';

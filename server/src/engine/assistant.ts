@@ -1,5 +1,5 @@
-import type { FoodItem, Lang, MealPlan, UserProfile } from '../types.js';
-import { calculateRequirements, findSubstitutes, interpretProgress } from './nutrition.js';
+import type { FoodItem, Lang, MealPlan, UserProfile } from '../types';
+import { calculateRequirements, findSubstitutes, interpretProgress } from './nutrition';
 
 export function generateAssistantReply(
   userText: string,

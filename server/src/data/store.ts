@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { AuditLog, FoodItem, MealPlan, UserProfile } from '../types.js';
-import { INITIAL_RWANDAN_FOODS } from './foods.js';
-import { generateMealPlan } from '../engine/nutrition.js';
+import type { AuditLog, FoodItem, MealPlan, UserProfile } from '../types';
+import { INITIAL_RWANDAN_FOODS } from './foods';
+import { generateMealPlan } from '../engine/nutrition';
 
 const DB_FILE = process.env.VERCEL
   ? path.join('/tmp', 'elwell-db.json')

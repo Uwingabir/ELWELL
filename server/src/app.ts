@@ -4,8 +4,8 @@ import path from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import { apiRouter } from './routes/api.js';
-import { getDb } from './data/store.js';
+import { apiRouter } from './routes/api';
+import { getDb } from './data/store';
 
 export const app = express();
 

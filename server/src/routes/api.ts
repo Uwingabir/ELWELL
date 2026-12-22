@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { getDb, logAudit, resetDb, saveDb } from '../data/store.js';
-import { EDUCATION_CONTENT, FOOD_DB_VERSION } from '../data/foods.js';
+import { getDb, logAudit, resetDb, saveDb } from '../data/store';
+import { EDUCATION_CONTENT, FOOD_DB_VERSION } from '../data/foods';
 import {
   buildExerciseSchedule,
   buildShoppingList,
@@ -13,9 +13,9 @@ import {
   interpretProgress,
   PROTOCOL_VERSION,
   sumTotals
-} from '../engine/nutrition.js';
-import { generateAssistantReply } from '../engine/assistant.js';
-import type { FoodItem, Lang, UserProfile } from '../types.js';
+} from '../engine/nutrition';
+import { generateAssistantReply } from '../engine/assistant';
+import type { FoodItem, Lang, UserProfile } from '../types';
 
 export const apiRouter = Router();
 

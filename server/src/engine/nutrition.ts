@@ -8,8 +8,8 @@ import type {
   NutrientTotals,
   SafetyFlag,
   UserProfile
-} from '../types.js';
-import { FOOD_DB_VERSION } from '../data/foods.js';
+} from '../types';
+import { FOOD_DB_VERSION } from '../data/foods';
 
 export const ENGINE_VERSION = 'Elwell-Calc-v2.4';
 export const PROTOCOL_VERSION = 'Elwell-Clinical-v1.9';

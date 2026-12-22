@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { calculateRequirements, generateMealPlan } from './nutrition.js';
-import { generateAssistantReply } from './assistant.js';
-import { INITIAL_RWANDAN_FOODS } from '../data/foods.js';
-import type { UserProfile } from '../types.js';
+import { calculateRequirements, generateMealPlan } from './nutrition';
+import { generateAssistantReply } from './assistant';
+import { INITIAL_RWANDAN_FOODS } from '../data/foods';
+import type { UserProfile } from '../types';
 
 function baseProfile(overrides: Partial<UserProfile> = {}): UserProfile {
   return {
