@@ -15,17 +15,18 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 
-app.get('/api/health', (_req, res) => {
+app.get(['/api/health', '/health'], (_req, res) => {
   res.json({
     status: 'ok',
     service: 'Elwell App API (Elwell Hub x Domari)',
-    platform: process.env.VERCEL ? 'vercel-serverless' : 'node-server',
+    platform: process.env.VERCEL ? 'vercel-services' : 'node-server',
     storage: process.env.DATABASE_URL ? 'postgresql' : 'json-store',
     timestamp: new Date().toISOString()
   });
 });
 
 app.use('/api', apiRouter);
+app.use('/', apiRouter);
 
 // Serve built React client when running standalone Node server (non-Vercel)
 if (!process.env.VERCEL) {
