@@ -6,7 +6,9 @@ import { INITIAL_RWANDAN_FOODS } from './foods.js';
 import { generateMealPlan } from '../engine/nutrition.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_FILE = path.resolve(__dirname, '../../data/elwell-db.json');
+const DB_FILE = process.env.VERCEL
+  ? path.join('/tmp', 'elwell-db.json')
+  : path.resolve(__dirname, '../../data/elwell-db.json');
 
 export interface DatabaseState {
   profiles: UserProfile[];
@@ -171,9 +173,13 @@ export function getDb(): DatabaseState {
 
 export function saveDb(): void {
   if (!db) return;
-  const dir = path.dirname(DB_FILE);
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), 'utf8');
+  try {
+    const dir = path.dirname(DB_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), 'utf8');
+  } catch {
+    // Keep in-memory state if filesystem is read-only
+  }
 }
 
 export function logAudit(actor: string, action: string, target: string, status: string): void {
