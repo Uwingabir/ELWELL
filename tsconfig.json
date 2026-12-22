@@ -9,5 +9,6 @@
     "resolveJsonModule": true,
     "noEmit": true
   },
-  "include": ["api/**/*", "server/src/**/*"]
+  "include": ["api/**/*", "server/src/**/*"],
+  "exclude": ["**/*.test.ts"]
 }
